@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-warranty-calc-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-warranty-calc-hero-zh-light.webp" width="100%" alt="dsh-warranty-calc 配图：左侧是插件名与两行价值句；右侧是一份质保索赔台账的示例行——索赔单号与配件名称为空，销售、索赔与台账写明的截止日排在同一条时间线上，48,600 对着 100,000 的里程上限，2 × 180 = 360 而单上填了 400；下方是 issues[] 2 条差异、skipped[] 1 条未执行，结论留给审核人">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-warranty-calc/main/docs/assets/dsh-warranty-calc-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-warranty-calc/main/docs/assets/dsh-warranty-calc-hero-zh-light.webp" width="100%" alt="dsh-warranty-calc 配图：左侧是插件名与两行价值句；右侧是一份质保索赔台账的示例行——索赔单号与配件名称为空，销售、索赔与台账写明的截止日排在同一条时间线上，48,600 对着 100,000 的里程上限，2 × 180 = 360 而单上填了 400；下方是 issues[] 2 条差异、skipped[] 1 条未执行，结论留给审核人">
 </picture>
 
 # dsh-warranty-calc
@@ -40,7 +40,7 @@ dsh plugin --profile <name> add dsh-warranty-calc
 
 ## 它是什么
 
-![dsh-warranty-calc 真实终端运行](docs/assets/dsh-warranty-calc-demo.gif)
+![dsh-warranty-calc 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-warranty-calc/main/docs/assets/dsh-warranty-calc-demo.gif)
 
 *本仓库一次真实运行的动图回放。*
 
@@ -49,8 +49,8 @@ dsh plugin --profile <name> add dsh-warranty-calc
 它只列出材料内部能逐条指认的差异，并给出定位（第几行、哪一栏）、期望与修法；不判断索赔是否应当受理、故障是否属于质保范围，也不判合规、不认定责任，更不替代审核人。纯主机端、零依赖、不联网、不调模型，原件只读不改。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-warranty-calc-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-warranty-calc-flow-v5-light.svg" width="100%" alt="dsh-warranty-calc 结构图：一行索赔按身份、时间、里程、金额四组字段展开，七条规则分挂四组（WC-001/WC-007 身份、WC-006/WC-002 日期、WC-003/WC-004 里程、WC-005 金额），再汇入 issues[] 与 skipped[] 两条出口；不能执行的检查写明原因，空 issues 不等于通过">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-warranty-calc/main/docs/assets/dsh-warranty-calc-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-warranty-calc/main/docs/assets/dsh-warranty-calc-flow-v5-light.svg" width="100%" alt="dsh-warranty-calc 结构图：一行索赔按身份、时间、里程、金额四组字段展开，七条规则分挂四组（WC-001/WC-007 身份、WC-006/WC-002 日期、WC-003/WC-004 里程、WC-005 金额），再汇入 issues[] 与 skipped[] 两条出口；不能执行的检查写明原因，空 issues 不等于通过">
 </picture>
 
 ## 三步上手

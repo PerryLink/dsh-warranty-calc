@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-warranty-calc-hero-en-dark.webp">
-  <img src="docs/assets/dsh-warranty-calc-hero-en-light.webp" width="100%" alt="dsh-warranty-calc: à esquerda o nome e duas frases de valor; à direita uma linha de exemplo do registo de reclamações —número de reclamação e peça em branco, venda, reclamação e data de fim declarada numa linha temporal, 48.600 face ao limite de 100.000 km e 2 × 180 = 360 face aos 400 declarados—; abaixo, issues[] com 2 diferenças e skipped[] com 1 verificação não executada, e o veredicto fica com o revisor">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-warranty-calc/main/docs/assets/dsh-warranty-calc-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-warranty-calc/main/docs/assets/dsh-warranty-calc-hero-en-light.webp" width="100%" alt="dsh-warranty-calc: à esquerda o nome e duas frases de valor; à direita uma linha de exemplo do registo de reclamações —número de reclamação e peça em branco, venda, reclamação e data de fim declarada numa linha temporal, 48.600 face ao limite de 100.000 km e 2 × 180 = 360 face aos 400 declarados—; abaixo, issues[] com 2 diferenças e skipped[] com 1 verificação não executada, e o veredicto fica com o revisor">
 </picture>
 
 # dsh-warranty-calc
@@ -43,11 +43,11 @@ dsh plugin --profile <name> add dsh-warranty-calc
 Devolve apenas as diferenças que consegue apontar dentro do material, com a localização (linha, coluna), o esperado e a correção; não decide se uma reclamação deve ser aceite ou se uma avaria está coberta, não emite juízos de conformidade nem de responsabilidade, nem substitui o revisor. É local, sem dependências, sem rede e sem chamada ao modelo; o original é apenas de leitura.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-warranty-calc-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-warranty-calc-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-warranty-calc: uma linha de reclamação abre-se em quatro grupos de campos —identidade, tempo, quilometragem e valor—; sete regras pendem deles (WC-001/WC-007 identidade, WC-006/WC-002 datas, WC-003/WC-004 quilometragem, WC-005 valor) e convergem em duas saídas, issues[] e skipped[]; a verificação que não pode correr indica o motivo, e um issues[] vazio não equivale a aprovado">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-warranty-calc/main/docs/assets/dsh-warranty-calc-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-warranty-calc/main/docs/assets/dsh-warranty-calc-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-warranty-calc: uma linha de reclamação abre-se em quatro grupos de campos —identidade, tempo, quilometragem e valor—; sete regras pendem deles (WC-001/WC-007 identidade, WC-006/WC-002 datas, WC-003/WC-004 quilometragem, WC-005 valor) e convergem em duas saídas, issues[] e skipped[]; a verificação que não pode correr indica o motivo, e um issues[] vazio não equivale a aprovado">
 </picture>
 
-![dsh-warranty-calc: execução real de terminal](docs/assets/dsh-warranty-calc-demo.gif)
+![dsh-warranty-calc: execução real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-warranty-calc/main/docs/assets/dsh-warranty-calc-demo.gif)
 
 *Repetição animada de uma execução real registrada neste repositório.*
 

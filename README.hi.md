@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-warranty-calc-hero-en-dark.webp">
-  <img src="docs/assets/dsh-warranty-calc-hero-en-light.webp" width="100%" alt="dsh-warranty-calc: बाईं ओर प्लगइन का नाम और मूल्य की दो पंक्तियाँ; दाईं ओर वारंटी दावों के रजिस्टर की एक नमूना पंक्ति — दावा क्रमांक और पुर्ज़े का नाम खाली, बिक्री, दावा और रजिस्टर में लिखी वारंटी समाप्ति तिथि एक समय-रेखा पर, 48,600 बनाम 100,000 की सीमा, और 2 × 180 = 360 बनाम दर्ज 400; नीचे issues[] में 2 अंतर और skipped[] में 1 जाँच अनर्गल, निर्णय समीक्षक के पास">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-warranty-calc/main/docs/assets/dsh-warranty-calc-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-warranty-calc/main/docs/assets/dsh-warranty-calc-hero-en-light.webp" width="100%" alt="dsh-warranty-calc: बाईं ओर प्लगइन का नाम और मूल्य की दो पंक्तियाँ; दाईं ओर वारंटी दावों के रजिस्टर की एक नमूना पंक्ति — दावा क्रमांक और पुर्ज़े का नाम खाली, बिक्री, दावा और रजिस्टर में लिखी वारंटी समाप्ति तिथि एक समय-रेखा पर, 48,600 बनाम 100,000 की सीमा, और 2 × 180 = 360 बनाम दर्ज 400; नीचे issues[] में 2 अंतर और skipped[] में 1 जाँच अनर्गल, निर्णय समीक्षक के पास">
 </picture>
 
 # dsh-warranty-calc
@@ -43,11 +43,11 @@ dsh plugin --profile <name> add dsh-warranty-calc
 यह केवल वे अंतर लौटाता है जिन्हें सामग्री के भीतर इंगित किया जा सकता है, स्थान (पंक्ति, कॉलम), अपेक्षा और सुधार के साथ; यह निर्णय नहीं करता कि दावा स्वीकार होना चाहिए या खराबी वारंटी के दायरे में है, अनुपालन या दायित्व पर कोई निर्णय नहीं देता, और समीक्षक का विकल्प नहीं है। शुद्ध होस्ट-साइड, शून्य निर्भरता, कोई नेटवर्क नहीं, कोई मॉडल कॉल नहीं; मूल दस्तावेज़ केवल पढ़ा जाता है।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-warranty-calc-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-warranty-calc-flow-v5-light.svg" width="100%" alt="dsh-warranty-calc की संरचना: दावे की एक पंक्ति चार फ़ील्ड-समूहों — पहचान, समय, माइलेज और राशि — में खुलती है; सात नियम इनसे जुड़ते हैं (WC-001/WC-007 पहचान, WC-006/WC-002 तिथियाँ, WC-003/WC-004 माइलेज, WC-005 राशि) और दो निर्गमों issues[] और skipped[] में मिलते हैं; जो जाँच नहीं चल सकी वह कारण लिखती है, और खाली issues[] का अर्थ पास नहीं है">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-warranty-calc/main/docs/assets/dsh-warranty-calc-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-warranty-calc/main/docs/assets/dsh-warranty-calc-flow-v5-light.svg" width="100%" alt="dsh-warranty-calc की संरचना: दावे की एक पंक्ति चार फ़ील्ड-समूहों — पहचान, समय, माइलेज और राशि — में खुलती है; सात नियम इनसे जुड़ते हैं (WC-001/WC-007 पहचान, WC-006/WC-002 तिथियाँ, WC-003/WC-004 माइलेज, WC-005 राशि) और दो निर्गमों issues[] और skipped[] में मिलते हैं; जो जाँच नहीं चल सकी वह कारण लिखती है, और खाली issues[] का अर्थ पास नहीं है">
 </picture>
 
-![dsh-warranty-calc का असली टर्मिनल रन](docs/assets/dsh-warranty-calc-demo.gif)
+![dsh-warranty-calc का असली टर्मिनल रन](https://raw.githubusercontent.com/PerryLink/dsh-warranty-calc/main/docs/assets/dsh-warranty-calc-demo.gif)
 
 *इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
 
