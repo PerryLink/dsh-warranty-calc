@@ -11,7 +11,7 @@
 
 Um verificador local para gestão de contratos e liquidação de garantias: não é preciso saber usar a linha de comandos, o original nunca é alterado, não há rede nem chamada ao modelo. O Excel pode ser convertido antes para JSON/YAML (também no chat, se a plataforma o permitir).
 
-Última verificação: DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
+Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 
 [Instalação](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
