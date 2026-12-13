@@ -7,7 +7,7 @@
 
 # dsh-warranty-calc
 
-当前版本 `0.2.18`。
+当前版本 `0.2.19`。
 
 **逐条指出质保索赔台账里的算术与期限差异——哪一行、哪一栏、差什么。**
 
@@ -40,9 +40,9 @@ dsh plugin --profile <name> add dsh-warranty-calc
 
 ## 它是什么
 
-![dsh-warranty-calc 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-warranty-calc/main/docs/assets/dsh-warranty-calc-demo.gif)
+![dsh-warranty-calc 终端输出示意渲染](https://raw.githubusercontent.com/PerryLink/dsh-warranty-calc/main/docs/assets/dsh-warranty-calc-demo.gif)
 
-*本仓库一次真实运行的动图回放。*
+*示意动图（Illustrative mockup）：由本仓库真实命令输出渲染的示意帧，不是真实截图。*
 
 `dsh-warranty-calc` 读取一份质保索赔台账——经销商表头加每笔索赔一行——核对这份台账自身的算术与期限自洽：每笔索赔是否记录了索赔单号或配件名称、索赔日期是否落在台账写明的质保期截止日之内、索赔时里程是否可解析为数值且不超过台账写明的质保里程、索赔金额是否等于数量乘单价、销售日期是否不晚于索赔日期、索赔单号是否重复。
 

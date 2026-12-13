@@ -7,7 +7,7 @@
 
 # dsh-warranty-calc
 
-Current version `0.2.18`.
+Current version `0.2.19`.
 
 **Point out, claim by claim, every arithmetic and period inconsistency in a warranty claim register — which row, which column, what differs.**
 
@@ -109,9 +109,9 @@ Basis kinds: `direct` = the clause states the requirement directly; `principle` 
 
 ### Examples
 
-![dsh-warranty-calc: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-warranty-calc/main/docs/assets/dsh-warranty-calc-demo.gif)
+![dsh-warranty-calc: illustrative terminal-output render](https://raw.githubusercontent.com/PerryLink/dsh-warranty-calc/main/docs/assets/dsh-warranty-calc-demo.gif)
 
-*Animated replay of a real run recorded in this repository.*
+*Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot).*
 
 The detailed output below is the plugin's real output on the `WC-005` fixture — not a mock-up.
 
