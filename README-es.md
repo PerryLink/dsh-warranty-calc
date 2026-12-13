@@ -8,6 +8,8 @@
 
 # dsh-warranty-calc
 
+Versión actual `0.2.20`.
+
 **Señalar, reclamación por reclamación, cada incoherencia aritmética y de plazo del registro de reclamaciones de garantía: qué fila, qué columna y qué difiere.**
 
 Un verificador local para la gestión de contratos y la liquidación de garantías: no hace falta saber usar la línea de comandos, el original nunca se modifica, no hay red ni llamada al modelo. Excel puede convertirse antes a JSON/YAML (también en el chat, si la plataforma lo permite).
