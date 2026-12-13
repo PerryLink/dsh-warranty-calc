@@ -1,13 +1,14 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-warranty-calc/main/docs/assets/dsh-warranty-calc-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-warranty-calc/main/docs/assets/dsh-warranty-calc-hero-zh-light.webp" width="100%" alt="dsh-warranty-calc 配图：左侧是插件名与两行价值句；右侧是一份质保索赔台账的示例行——索赔单号与配件名称为空，销售、索赔与台账写明的截止日排在同一条时间线上，48,600 对着 100,000 的里程上限，2 × 180 = 360 而单上填了 400；下方是 issues[] 2 条差异、skipped[] 1 条未执行，结论留给审核人">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-warranty-calc/main/docs/assets/dsh-warranty-calc-tool-card-2026-12-13.png" width="100%" alt="dsh-warranty-calc 真实工具结果卡片：DeepSeek Harness Web UI 中 warranty_calc 工具调用展开后的输入参数与输出报告">
 </picture>
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>warranty_calc</code> 工具结果的真实渲染——输入为样例材料路径，输出为工具真实返回的 Markdown 核对报告（1 条提示、0 条错误）。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
 
 # dsh-warranty-calc
 
-当前版本 `0.2.19`。
+当前版本 `0.2.20`。
 
 **逐条指出质保索赔台账里的算术与期限差异——哪一行、哪一栏、差什么。**
 

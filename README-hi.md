@@ -1,9 +1,10 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-warranty-calc/main/docs/assets/dsh-warranty-calc-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-warranty-calc/main/docs/assets/dsh-warranty-calc-hero-en-light.webp" width="100%" alt="dsh-warranty-calc: बाईं ओर प्लगइन का नाम और मूल्य की दो पंक्तियाँ; दाईं ओर वारंटी दावों के रजिस्टर की एक नमूना पंक्ति — दावा क्रमांक और पुर्ज़े का नाम खाली, बिक्री, दावा और रजिस्टर में लिखी वारंटी समाप्ति तिथि एक समय-रेखा पर, 48,600 बनाम 100,000 की सीमा, और 2 × 180 = 360 बनाम दर्ज 400; नीचे issues[] में 2 अंतर और skipped[] में 1 जाँच अनर्गल, निर्णय समीक्षक के पास">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-warranty-calc/main/docs/assets/dsh-warranty-calc-tool-card-2026-12-13.png" width="100%" alt="dsh-warranty-calc वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में warranty_calc कॉल खुला हुआ, इनपुट आर्ग्युमेंट और आउटपुट रिपोर्ट के साथ">
 </picture>
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>warranty_calc</code> टूल-परिणाम का Web UI रेंडर — इनपुट में नमूना सामग्री का पथ, आउटपुट में टूल की वास्तविक Markdown जाँच रिपोर्ट (1 चेतावनी, 0 त्रुटि)। सत्र वास्तविक टूल-आउटपुट से बने fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-warranty-calc
 

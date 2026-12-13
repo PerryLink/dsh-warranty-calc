@@ -1,9 +1,10 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-warranty-calc/main/docs/assets/dsh-warranty-calc-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-warranty-calc/main/docs/assets/dsh-warranty-calc-hero-en-light.webp" width="100%" alt="dsh-warranty-calc: à esquerda o nome e duas frases de valor; à direita uma linha de exemplo do registo de reclamações —número de reclamação e peça em branco, venda, reclamação e data de fim declarada numa linha temporal, 48.600 face ao limite de 100.000 km e 2 × 180 = 360 face aos 400 declarados—; abaixo, issues[] com 2 diferenças e skipped[] com 1 verificação não executada, e o veredicto fica com o revisor">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-warranty-calc/main/docs/assets/dsh-warranty-calc-tool-card-2026-12-13.png" width="100%" alt="dsh-warranty-calc cartão real de resultado de ferramenta: a chamada warranty_calc expandida na interface web do DeepSeek Harness, com os argumentos de entrada e o relatório de saída">
 </picture>
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): renderização da interface web do resultado de <code>warranty_calc</code> — o caminho do material de exemplo como entrada e o relatório Markdown real da ferramenta como saída (1 aviso, 0 erros). A sessão é um fixture construído a partir da saída real e carregado pelo host, não um mockup.</sub>
 
 # dsh-warranty-calc
 

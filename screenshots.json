@@ -12,5 +12,52 @@
     "alt": "Animated dsh-warranty-calc terminal session",
     "caption": "Illustrative mockup: The same run, assembled line by line.",
     "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-warranty-calc-tool-card-2026-12-13.png",
+    "kind": "tool-result-card",
+    "real": true,
+    "illustrative": false,
+    "dsh_version": "dsh-v0.3.0-rc.1",
+    "captured_at": "2026-12-13T15:08:37Z",
+    "viewport": "1440x900",
+    "browser": "Chromium 149.0.7827.55 headless via Playwright 1.61.1 (--no-sandbox)",
+    "capture_pipeline": "00-live/fleet-2026-12-13/assets/toolview-capture/README.md",
+    "generation_command": "DSH_HOME=<isolated mktemp dir> dsh web --no-open --port 3527  # token URL parsed from the log, never echoed\nnode 00-live/fleet-2026-12-13/assets/toolview-capture/capture-real.mjs <token-url-file> toolview-dsh-warranty-calc-20261213 warranty_calc docs/assets/dsh-warranty-calc-tool-card-2026-12-13.png <facts.json>",
+    "selectors": {
+      "tool_card": "[data-tool=\"warranty_calc\"]",
+      "card_state_ok": "[data-tool=\"warranty_calc\"][data-state=\"ok\"]",
+      "expand_turn_process": "button[data-turn-process]",
+      "expand_tool_group": "button[data-process-activity=\"tools\"]",
+      "expand_card": "[data-tool=\"warranty_calc\"] [data-disclosure-row]"
+    },
+    "assertions": [
+      "locator([data-tool=\"warranty_calc\"]) count == 1",
+      "card data-state == \"ok\"",
+      "card innerText contains \"warranty_calc\"",
+      "card output section contains \"# dsh-warranty-calc 检查结果\"",
+      "output contains \"统计：错误 0 · 提示 1 · 参考 0\"",
+      "output contains \"### warn（1 条）\" and \"未执行的检查\""
+    ],
+    "image_sha256": "3fe2bf526d7b7c60311d14195c85b6f62dabd7d8c33650139dcfdb88bd0d7468",
+    "image_bytes": 102254,
+    "alt": "dsh-warranty-calc real tool-result card: the warranty_calc call expanded in the DeepSeek Harness Web UI",
+    "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the warranty_calc tool result from a fixture session built with the tool's real output (sample WC-001-unsafe.json; 1 warning, 0 errors, 1 skipped check). Not a mockup.",
+    "session_id": "toolview-dsh-warranty-calc-20261213",
+    "session_spec": {
+      "id": "toolview-dsh-warranty-calc-20261213",
+      "cwd": "/mnt/d/Projects/dsh/plugins/dsh-warranty-calc",
+      "prompt": "用自带样例跑一次这项检查，告诉我发现了几条问题、分别是什么级别。",
+      "steps": [
+        {
+          "tool": "warranty_calc",
+          "args": {
+            "file": "/mnt/d/Projects/dsh/plugins/dsh-warranty-calc/samples/quickstart/input/WC-001-unsafe.json"
+          },
+          "result_source": "tool.output.render(args, value)[0].text from the plugin's shipped lib/index.mjs (real Markdown report, 817 chars)"
+        }
+      ],
+      "finalText": "样例跑完了：1 条提示（warn），0 条错误、0 条参考；另有 1 条检查未执行（WC-007）。"
+    }
   }
 ]

@@ -1,13 +1,14 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-warranty-calc/main/docs/assets/dsh-warranty-calc-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-warranty-calc/main/docs/assets/dsh-warranty-calc-hero-en-light.webp" width="100%" alt="dsh-warranty-calc: the plugin name and two value lines on the left; on the right a sample warranty-claim row — claim number and part name blank, sale, claim and the ledger's warranty end date on one timeline, 48,600 against a 100,000 mileage cap, and 2 × 180 = 360 against a declared 400; below, issues[] holds 2 differences and skipped[] 1 check that did not run, and the verdict stays with the reviewer">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-warranty-calc/main/docs/assets/dsh-warranty-calc-tool-card-2026-12-13.png" width="100%" alt="dsh-warranty-calc real tool-result card: the warranty_calc call expanded in the DeepSeek Harness Web UI, showing its input arguments and output report">
 </picture>
+
+<sub>Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>warranty_calc</code> tool result — the sample material path as input and the tool's genuine Markdown report as output (1 warning, 0 errors). The session is a fixture built from the real tool output and loaded by the host, not a mockup.</sub>
 
 # dsh-warranty-calc
 
-Current version `0.2.19`.
+Current version `0.2.20`.
 
 **Point out, claim by claim, every arithmetic and period inconsistency in a warranty claim register — which row, which column, what differs.**
 
