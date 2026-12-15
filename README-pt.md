@@ -162,7 +162,7 @@ skipped: 1
 | Políticas de garantia de fabricantes e normas das três garantias (configuração institucional) | Sem norma unificada (esta regra baseia-se no período de garantia registado no livro) | WC-002 |
 | Políticas de garantia de fabricantes (configuração institucional) | Sem norma unificada (esta regra baseia-se no limite de quilometragem registado no livro) | WC-004 |
 
-**Limite:** este plugin verifica a aritmética e a coerência de prazos de um **registo de reclamações de garantia** — que cada reclamação anote o seu número ou o nome da peça, que a data da reclamação caia dentro da data de fim de garantia declarada, que a quilometragem seja analisável e não exceda o limite declarado, que o valor seja quantidade × preço unitário, que a data de venda não seja posterior à da reclamação e que os números não se repitam. **Não** decide se uma reclamação deve ser aceite, se uma avaria está coberta nem se foi causada por uso indevido ou desgaste normal.
+**Limite:** este plugin verifica a aritmética e a coerência de prazos de um **registo de reclamações de garantia** — que cada reclamação anote o seu número ou o nome da peça, que a data da reclamação caia dentro da data de fim de garantia declarada, que a quilometragem seja analisável e não exceda o limite declarado, que o valor seja quantidade × preço unitário, que a data de venda não seja posterior à da reclamação e que os números de reclamação não se repitam dentro da mesma peça. **Não** decide se uma reclamação deve ser aceite, se uma avaria está coberta nem se foi causada por uso indevido ou desgaste normal.
 
 > ### ⚠️ A política de garantia é do fabricante e este pacote não finge citar uma
 >
