@@ -19,7 +19,7 @@
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
 [![npm](https://img.shields.io/npm/v/dsh-warranty-calc?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-warranty-calc)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-warranty-calc/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-warranty-calc/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?style=flat-square&labelColor=2B3245)](#兼容性)
@@ -45,7 +45,7 @@ dsh plugin --profile <name> add dsh-warranty-calc
 
 *示意动图（Illustrative mockup）：由本仓库真实命令输出渲染的示意帧，不是真实截图。*
 
-`dsh-warranty-calc` 读取一份质保索赔台账——经销商表头加每笔索赔一行——核对这份台账自身的算术与期限自洽：每笔索赔是否记录了索赔单号或配件名称、索赔日期是否落在台账写明的质保期截止日之内、索赔时里程是否可解析为数值且不超过台账写明的质保里程、索赔金额是否等于数量乘单价、销售日期是否不晚于索赔日期、索赔单号是否重复。
+`dsh-warranty-calc` 读取一份质保索赔台账——经销商表头加每笔索赔一行——核对这份台账自身的算术与期限自洽：每笔索赔是否记录了索赔单号或配件名称、索赔日期是否落在台账写明的质保期截止日之内、索赔时里程是否可解析为数值且不超过台账写明的质保里程、索赔金额是否等于数量乘单价、销售日期是否不晚于索赔日期、同一配件的索赔单号是否重复。
 
 它只列出材料内部能逐条指认的差异，并给出定位（第几行、哪一栏）、期望与修法；不判断索赔是否应当受理、故障是否属于质保范围，也不判合规、不认定责任，更不替代审核人。纯主机端、零依赖、不联网、不调模型，原件只读不改。
 
@@ -93,7 +93,7 @@ node samples/quickstart/run.mjs
 
 工具注册为 `warranty_calc`：读取一份索赔台账，套用一份版本化规则库，返回一份报告。
 
-- **七条规则一次跑完** —— `WC-001`–`WC-007` 覆盖最低可追溯信息、质保期内的日期窗口、里程可解析、里程上限、配件金额算式、销售/索赔日期先后、索赔单号重复；规则库版本化在 `rules/warranty-calc.yaml`。
+- **七条规则一次跑完** —— `WC-001`–`WC-007` 覆盖最低可追溯信息、质保期内的日期窗口、里程可解析、里程上限、配件金额算式、销售/索赔日期先后、同一配件的索赔单号重复；规则库版本化在 `rules/warranty-calc.yaml`。
 - **每条发现都能落到行与栏** —— 报告给出 `ruleId`、`severity`、`locator.row` / `locator.field`、`found`、`expected`、`fix`，只列差异，不下定性结论。
 - **失败不静默** —— 无法执行的检查逐条进入 `skipped` 并写明原因；缺少必填列的规则自报 `skipped`，不会假装通过。
 - **规则是数据** —— 替换 `rules/*.yaml` 即可切换规则集，无需改 TypeScript；加载期校验引文完整性与严重级上限。
@@ -108,7 +108,7 @@ node samples/quickstart/run.mjs
 | `WC-004` | 索赔时里程不超过台账写明的里程上限 | info | local |
 | `WC-005` | 索赔金额等于数量 × 单价 | warn | direct |
 | `WC-006` | 销售日期不晚于索赔日期 | warn | principle |
-| `WC-007` | 索赔单号在台账内不重复 | warn | principle |
+| `WC-007` | 同一配件的索赔单号不重复 | warn | principle |
 
 依据类型：`direct` = 条款直接规定；`principle` = 由原则性条款推论（`derived-from-principle`，严重级封顶 `warn`）；`local` = 本机构配置口径（`institutional-configuration`，封顶 `info`）。
 
@@ -162,7 +162,7 @@ skipped: 1
 | 各厂商质保政策与三包规定（本机构配置） | 无统一标准（本条依据为台账写明的质保期） | WC-002 |
 | 各厂商质保政策（本机构配置） | 无统一标准（本条依据为台账写明的里程上限） | WC-004 |
 
-**边界：** 本插件核对一份 **质保索赔台账** 的算术与期限自洽——每笔索赔是否记录其索赔单号或配件名称，索赔日期是否落在台账写明的质保期截止日之内，里程是否可解析且不超过台账写明的里程上限，索赔金额是否等于数量 × 单价，销售日期是否不晚于索赔日期，以及索赔单号是否不重复。它**不**判定索赔是否应当受理、故障是否属于质保范围，或是否由不当使用或正常磨损造成。
+**边界：** 本插件核对一份 **质保索赔台账** 的算术与期限自洽——每笔索赔是否记录其索赔单号或配件名称，索赔日期是否落在台账写明的质保期截止日之内，里程是否可解析且不超过台账写明的里程上限，索赔金额是否等于数量 × 单价，销售日期是否不晚于索赔日期，以及同一配件的索赔单号是否不重复。它**不**判定索赔是否应当受理、故障是否属于质保范围，或是否由不当使用或正常磨损造成。
 
 > ### ⚠️ 质保政策由厂商制定，本规则库不假装引用其中任何一条
 >
@@ -252,9 +252,9 @@ rows:
 </details>
 
 <details>
-<summary>同一个索赔单号在两行各出现一次。</summary>
+<summary>同一配件下同一个索赔单号在两行各出现一次。</summary>
 
-`WC-007` 会报出重复的 `claimNo`，比较时忽略空白字符，因为重复会让索赔金额合计被重复计算，也让厂商核销时对不上行。同一笔索赔分多行登记不同配件是正常的：请在配件名称栏加以区分。
+`WC-007` 按「索赔单号 + 配件名称」组合查重并忽略空白字符：同一笔索赔分多行登记不同配件是正常的，不会报；同一配件下同一个 `claimNo` 重复才报出，因为重复会让索赔金额合计被重复计算，也让厂商核销时对不上行。
 
 </details>
 
@@ -319,7 +319,7 @@ rows:
 
 | 项目 | 状态 |
 |---|---|
-| Harness | 对等版本范围 `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0` —— 已实测同时接受 `0.2.0-rc.2` 与 `0.2.1-rc.2`。`engines.dsh` 声明为 `>=0.2.1-0 <0.3.0`，0.2.1 起由宿主单独裁决 |
+| Harness | 对等版本范围 `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` —— 已实测同时接受 `0.2.0-rc.2` 与 `0.2.1-rc.2`。`engines.dsh` 声明为 `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`，0.2.1 起由宿主单独裁决 |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | 平台 | 全平台（纯 ESM；无原生代码、无联网、不调用模型） |
 | 工具模式 | `native` / `ptc` 均可；批量核对一批索赔时建议 `ptc`，schema 成本只付一次 |

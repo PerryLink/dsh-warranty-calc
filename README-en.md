@@ -19,7 +19,7 @@ Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
 [![npm](https://img.shields.io/npm/v/dsh-warranty-calc?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-warranty-calc)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-warranty-calc/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-warranty-calc/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?style=flat-square&labelColor=2B3245)](#compatibility)
@@ -41,7 +41,7 @@ dsh plugin --profile <name> add dsh-warranty-calc
 
 ## What it is
 
-`dsh-warranty-calc` reads one warranty claim register — the dealer header plus one row per claim — and checks that register's own arithmetic and period self-consistency: that each claim records its claim number or part name, that the claim date falls inside the warranty end date the register states, that the mileage at claim parses as a number and does not exceed the mileage cap the register states, that the claim amount equals quantity × unit price, that the sale date does not follow the claim date, and that claim numbers do not repeat.
+`dsh-warranty-calc` reads one warranty claim register — the dealer header plus one row per claim — and checks that register's own arithmetic and period self-consistency: that each claim records its claim number or part name, that the claim date falls inside the warranty end date the register states, that the mileage at claim parses as a number and does not exceed the mileage cap the register states, that the claim amount equals quantity × unit price, that the sale date does not follow the claim date, and that claim numbers do not repeat within the same part.
 
 It returns only the differences it can point to inside the material, with a locator (row, column), the expectation, and the fix; it does not decide whether a claim should be accepted or whether a failure is covered, it issues no compliance or liability verdict, and it does not replace the reviewer. Pure host-side, zero dependencies, no network, no model call; the original is read-only.
 
@@ -89,7 +89,7 @@ You can also skip the plugin install: search for “Tender Compliance Suite” i
 
 The tool is registered as `warranty_calc`: it reads one claim register, applies a versioned rule pack, and returns a report.
 
-- **Seven rules in one run** — `WC-001`–`WC-007` cover minimum tracing information, the date window inside the warranty period, mileage parseability, the mileage cap, the parts arithmetic, sale/claim date order, and duplicate claim numbers; the rule pack is versioned in `rules/warranty-calc.yaml`.
+- **Seven rules in one run** — `WC-001`–`WC-007` cover minimum tracing information, the date window inside the warranty period, mileage parseability, the mileage cap, the parts arithmetic, sale/claim date order, and duplicate claim numbers within the same part; the rule pack is versioned in `rules/warranty-calc.yaml`.
 - **Every finding lands on a row and a column** — the report carries `ruleId`, `severity`, `locator.row` / `locator.field`, `found`, `expected`, and `fix`; it lists differences and makes no verdict.
 - **Failure is never silent** — every check that cannot run enters `skipped` with its reason; a rule whose required column is missing reports itself instead of passing.
 - **Rules are data** — replacing `rules/*.yaml` switches the rule set without touching TypeScript; load-time guards check citation completeness and severity ceilings.
@@ -104,7 +104,7 @@ The tool is registered as `warranty_calc`: it reads one claim register, applies 
 | `WC-004` | mileage at claim does not exceed the recorded cap | info | local |
 | `WC-005` | the claim amount equals quantity × unit price | warn | direct |
 | `WC-006` | the sale date does not follow the claim date | warn | principle |
-| `WC-007` | claim numbers do not repeat | warn | principle |
+| `WC-007` | claim numbers do not repeat within the same part | warn | principle |
 
 Basis kinds: `direct` = the clause states the requirement directly; `principle` = inferred from a principle clause (`derived-from-principle`, severity capped at `warn`); `local` = an institutional configuration (`institutional-configuration`, capped at `info`).
 
@@ -162,7 +162,7 @@ skipped: 1
 | Manufacturer warranty policies and three-guarantee rules (institutional configuration) | No unified standard (this rule relies on the warranty period recorded in the register) | WC-002 |
 | Manufacturer warranty policies (institutional configuration) | No unified standard (this rule relies on the mileage cap recorded in the register) | WC-004 |
 
-**Boundary:** this plugin checks a **warranty claim register** for arithmetic and period self-consistency — that a claim records its number or part name, that the claim date falls inside the warranty end date the register states, that mileage parses and does not exceed the mileage cap the register states, that the claim amount equals quantity × unit price, that the sale date does not follow the claim date, and that claim numbers do not repeat. It does **not** decide whether a claim should be accepted, whether a failure is covered, or whether it was caused by misuse or normal wear.
+**Boundary:** this plugin checks a **warranty claim register** for arithmetic and period self-consistency — that a claim records its number or part name, that the claim date falls inside the warranty end date the register states, that mileage parses and does not exceed the mileage cap the register states, that the claim amount equals quantity × unit price, that the sale date does not follow the claim date, and that claim numbers do not repeat within the same part. It does **not** decide whether a claim should be accepted, whether a failure is covered, or whether it was caused by misuse or normal wear.
 
 > ### ⚠️ Warranty policy is the manufacturer's, and this pack does not pretend to quote one
 >
@@ -252,9 +252,9 @@ Yes. `WC-003` takes the numeric part, so `48600` and `48,600 km` both parse; a u
 </details>
 
 <details>
-<summary>The same claim number appears on two rows.</summary>
+<summary>The same claim number appears on two rows for the same part.</summary>
 
-`WC-007` reports a repeated `claimNo`, ignoring whitespace, because a repeat double-counts the claim total and stops the manufacturer matching the line. Registering one claim on several lines for different parts is normal: distinguish them in the part name column.
+`WC-007` compares the claim number together with the part name, ignoring whitespace: registering one claim on several lines for different parts is normal and is not reported, while the same `claimNo` repeated for the same part is reported because it double-counts the claim total and stops the manufacturer matching the line.
 
 </details>
 
@@ -325,7 +325,7 @@ This plugin registers exactly one tool, `warranty_calc`; it registers no event l
 
 | Surface | Status |
 |---|---|
-| Harness | Peer range `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0` — verified to accept both `0.2.0-rc.2` and `0.2.1-rc.2`. `engines.dsh` is declared as `>=0.2.1-0 <0.3.0` and is enforced by the host since 0.2.1 |
+| Harness | Peer range `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` — verified to accept both `0.2.0-rc.2` and `0.2.1-rc.2`. `engines.dsh` is declared as `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0` and is enforced by the host since 0.2.1 |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Platforms | All (plain ESM; no native code, no network, no model call) |
 | Tool mode | Works in `native` and `ptc`; for a batch of claims use `ptc` so the schema cost is paid once |

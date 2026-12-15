@@ -19,7 +19,7 @@ Un verificador local para la gestión de contratos y la liquidación de garantí
 [Instalación](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidad)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidad)
 [![npm](https://img.shields.io/npm/v/dsh-warranty-calc?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-warranty-calc)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-warranty-calc/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-warranty-calc/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?style=flat-square&labelColor=2B3245)](#compatibilidad)
@@ -41,7 +41,7 @@ dsh plugin --profile <name> add dsh-warranty-calc
 
 ## Qué es
 
-`dsh-warranty-calc` lee un registro de reclamaciones de garantía —la cabecera del concesionario más una fila por reclamación— y comprueba la aritmética y la coherencia de plazos de ese mismo registro: que cada reclamación anote su número de reclamación o el nombre de la pieza, que la fecha de la reclamación caiga dentro de la fecha de fin de garantía que el registro declara, que el kilometraje en la reclamación se pueda analizar como número y no supere el límite de kilometraje que el registro declara, que el importe reclamado sea igual a cantidad × precio unitario, que la fecha de venta no sea posterior a la fecha de la reclamación y que no se repitan los números de reclamación.
+`dsh-warranty-calc` lee un registro de reclamaciones de garantía —la cabecera del concesionario más una fila por reclamación— y comprueba la aritmética y la coherencia de plazos de ese mismo registro: que cada reclamación anote su número de reclamación o el nombre de la pieza, que la fecha de la reclamación caiga dentro de la fecha de fin de garantía que el registro declara, que el kilometraje en la reclamación se pueda analizar como número y no supere el límite de kilometraje que el registro declara, que el importe reclamado sea igual a cantidad × precio unitario, que la fecha de venta no sea posterior a la fecha de la reclamación y que los números de reclamación no se repitan dentro de la misma pieza.
 
 Solo devuelve las diferencias que puede señalar dentro del material, con su localización (fila, columna), lo esperado y la corrección; no decide si una reclamación debe aceptarse o si una avería está cubierta, no emite juicios de conformidad ni de responsabilidad, ni sustituye al revisor. Es local, sin dependencias, sin red y sin llamada al modelo; el original es de solo lectura.
 
@@ -108,7 +108,7 @@ La herramienta se registra como `warranty_calc`: lee un registro de reclamacione
 | `WC-004` | el kilometraje no supera el límite declarado | info | local |
 | `WC-005` | el importe reclamado es igual a cantidad × precio unitario | warn | direct |
 | `WC-006` | la fecha de venta no es posterior a la de la reclamación | warn | principle |
-| `WC-007` | los números de reclamación no se repiten | warn | principle |
+| `WC-007` | los números de reclamación no se repiten dentro de la misma pieza | warn | principle |
 
 Tipos de base: `direct` = la cláusula establece el requisito directamente; `principle` = inferido de una cláusula de principio (`derived-from-principle`, severidad máxima `warn`); `local` = configuración institucional (`institutional-configuration`, máximo `info`).
 
@@ -252,9 +252,9 @@ Sí. `WC-003` toma la parte numérica, así que `48600` y `48,600 公里` se ana
 </details>
 
 <details>
-<summary>El mismo número de reclamación aparece en dos filas.</summary>
+<summary>El mismo número de reclamación aparece en dos filas para la misma pieza.</summary>
 
-`WC-007` informa de un `claimNo` repetido, ignorando los espacios, porque la repetición duplica el total reclamado e impide que el fabricante case la línea. Registrar una misma reclamación en varias filas por piezas distintas es normal: distíngalas en la columna del nombre de la pieza.
+`WC-007` compara el número de reclamación junto con el nombre de la pieza, ignorando los espacios: registrar una misma reclamación en varias filas por piezas distintas es normal y no se informa; el mismo `claimNo` repetido para la misma pieza sí se informa, porque duplica el total reclamado e impide que el fabricante case la línea.
 
 </details>
 
@@ -319,7 +319,7 @@ Este plugin registra exactamente una herramienta, `warranty_calc`; no registra e
 
 | Superficie | Estado |
 |---|---|
-| Harness | Rango de peers `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0` — verificado para aceptar tanto `0.2.0-rc.2` como `0.2.1-rc.2`. `engines.dsh` se declara como `>=0.2.1-0 <0.3.0` y el host lo aplica desde 0.2.1 |
+| Harness | Rango de peers `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` — verificado para aceptar tanto `0.2.0-rc.2` como `0.2.1-rc.2`. `engines.dsh` se declara como `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0` y el host lo aplica desde 0.2.1 |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Plataformas | Todas (ESM puro; sin código nativo, sin red, sin llamada al modelo) |
 | Modo de herramienta | Funciona en `native` y `ptc`; para un lote de reclamaciones use `ptc` y pague el coste del esquema una sola vez |

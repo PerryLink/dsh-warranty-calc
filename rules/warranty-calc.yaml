@@ -191,7 +191,7 @@ rules:
       日期无法解析时会单独报出，**不会静默跳过**。
 
   - id: WC-007
-    title: 索赔单号不应在台账内重复
+    title: 同一配件的索赔单号不应重复
     severity: warn
     basis:
       document: 《家用汽车产品修理更换退货责任规定》
@@ -204,12 +204,14 @@ rules:
         check:
           kind: unique
           field: claimNo
+          secondaryField: partName
     note: >-
       ✅ **本条 excerpt 已于 2026-10-07 换为逐字引文**（见 rules/evidence/clause-verification-warranty-regulation.md）。
       ⚠️ kind 仍为 derived-from-principle：第十七条要求建立修理记录存档制度，未规定索赔单号不得重复。
       索赔单号唯一是"每笔索赔只被登记一次"的**前提条件**：
       重复会让索赔金额合计被重复计算，也会让厂商核销时无法对应。
       本次未取得明文条号，故封顶 warn。比较时忽略空白字符。
-      注意：同一笔索赔分多行登记不同配件是正常的，此时应在配件名称栏区分。
+      同一笔索赔分多行登记不同配件是正常情形，故本条按「索赔单号+配件名称」组合查重：
+      同一配件下同一索赔单号重复才报出。
 
 disabled: []
