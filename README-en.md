@@ -8,7 +8,7 @@
 
 # dsh-warranty-calc
 
-Current version `0.2.20`.
+Current version `0.2.21`.
 
 **Point out, claim by claim, every arithmetic and period inconsistency in a warranty claim register — which row, which column, what differs.**
 

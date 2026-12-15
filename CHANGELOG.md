@@ -2,9 +2,15 @@
 
 ## [Unreleased]
 
+## [0.2.21] - 2026-12-15
+
 ### Fixed
 
 - Docs: the Spanish, Portuguese and Hindi READMEs now carry the "current version" line (`0.2.20`), matching the Chinese and English editions and `package.json`. No code/API change.
+
+### Fixed
+
+- Security, correctness, documentation, and DSH 0.3.x compatibility fixes from the 2026-12-14 audit; peer dependencies and docs aligned to the 0.3 line.
 
 ## [0.2.20] - 2026-12-13
 
