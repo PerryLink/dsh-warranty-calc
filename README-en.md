@@ -8,13 +8,13 @@
 
 # dsh-warranty-calc
 
-Current version `0.2.21`.
+Current version `0.2.22`.
 
 **Point out, claim by claim, every arithmetic and period inconsistency in a warranty claim register — which row, which column, what differs.**
 
 A host-side checker for contract management and warranty settlement: no command line required, the original is never modified, no network request, no model call. Excel can be converted to JSON/YAML first — in chat too, where the platform supports it.
 
-Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Last verified on DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 

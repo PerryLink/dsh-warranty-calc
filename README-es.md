@@ -8,13 +8,13 @@
 
 # dsh-warranty-calc
 
-Versión actual `0.2.21`.
+Versión actual `0.2.22`.
 
 **Señalar, reclamación por reclamación, cada incoherencia aritmética y de plazo del registro de reclamaciones de garantía: qué fila, qué columna y qué difiere.**
 
 Un verificador local para la gestión de contratos y la liquidación de garantías: no hace falta saber usar la línea de comandos, el original nunca se modifica, no hay red ni llamada al modelo. Excel puede convertirse antes a JSON/YAML (también en el chat, si la plataforma lo permite).
 
-Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Instalación](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
