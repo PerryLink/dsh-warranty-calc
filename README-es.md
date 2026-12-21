@@ -8,7 +8,7 @@
 
 # dsh-warranty-calc
 
-Versión actual `0.2.23`.
+Versión actual `0.2.24`.
 
 **Señalar, reclamación por reclamación, cada incoherencia aritmética y de plazo del registro de reclamaciones de garantía: qué fila, qué columna y qué difiere.**
 
