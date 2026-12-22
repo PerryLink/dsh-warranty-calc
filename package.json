@@ -1,6 +1,6 @@
 {
   "name": "dsh-warranty-calc",
-  "version": "0.2.24",
+  "version": "0.2.25",
   "description": "核对质保索赔台账的索赔单号、质保期截止日窗口、里程上限、配件金额算式与日期先后自洽性，输出可定位的结构化差异清单。",
   "type": "module",
   "main": "lib/index.mjs",
