@@ -1,7 +1,7 @@
 {
   "name": "dsh-warranty-calc",
   "version": "0.2.24",
-  "description": "质保期与索赔金额核对（按质保期月数与里程、索赔金额算式核对自洽，仅提示差异，不作出定性结论）",
+  "description": "核对质保索赔台账的索赔单号、质保期截止日窗口、里程上限、配件金额算式与日期先后自洽性，输出可定位的结构化差异清单。",
   "type": "module",
   "main": "lib/index.mjs",
   "types": "lib/index.d.mts",
@@ -26,10 +26,10 @@
     "rules",
     "CHANGELOG.md",
     "SECURITY.md",
-    "docs/assets/quickstart.png",
+    "docs/*.md",
+    "docs/assets/*",
     "samples",
-    "TROUBLESHOOTING.md",
-    "docs/assets/dsh-warranty-calc-tool-card-2026-12-13.png"
+    "TROUBLESHOOTING.md"
   ],
   "scripts": {
     "check": "pnpm run typecheck && pnpm test && pnpm run check:citations && pnpm run check:readmes && pnpm run verify:self-contained && pnpm run check:lockfile",
@@ -67,6 +67,7 @@
     "dsh-plugin",
     "cordis",
     "warranty",
+    "claim",
     "calc"
   ],
   "author": {

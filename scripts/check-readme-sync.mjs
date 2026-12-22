@@ -10,7 +10,12 @@ const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
 const FILES = ['README.md', 'README-en.md', 'README-es.md', 'README-pt.md', 'README-hi.md']
 const INSTALL_COMMAND = 'dsh plugin --profile <name> add dsh-warranty-calc'
 const CONFIG_HEADING = /^##\s+(?:配置|Configuration|Configuración|Configuração|कॉन्फ़िगरेशन)\s*$/u
-const TABLE_HEADERS = new Set(['Key', '键', 'Clave', 'Chave', 'कुंजी'])
+const TABLE_HEADERS = new Set([
+  'Key', 'Flag', 'Option', 'Name', 'Setting', 'Field',
+  '键', '配置键', '配置项', '参数', '选项', '字段',
+  'Clave', 'Chave', 'कुंजी',
+])
+const SEPARATOR_ROW_RE = /^\|\s*:?-{2,}:?\s*(?:\|\s*:?-{2,}:?\s*)+\|?\s*$/u
 
 const failures = []
 const read = (file) => {
@@ -33,16 +38,20 @@ const configKeysOf = (text) => {
   const end = lines.findIndex((line, index) => index > start && /^##\s+/u.test(line))
   const section = lines.slice(start, end === -1 ? undefined : end)
   const keys = []
-  for (const line of section) {
+  for (let i = 0; i < section.length; i += 1) {
+    const line = section[i].trim()
     if (!line.startsWith('|')) continue
+    if (SEPARATOR_ROW_RE.test(line)) continue
+    const nextLine = section[i + 1]?.trim()
+    if (nextLine && SEPARATOR_ROW_RE.test(nextLine)) continue
     const cells = line.split('|').map((cell) => cell.trim())
     const key = cells[1]
-    if (key === undefined || key === '' || TABLE_HEADERS.has(key) || /^-+$/u.test(key)) continue
+    if (key === undefined || key === '' || TABLE_HEADERS.has(key) || /^[\s:-]+$/u.test(key)) continue
     const tokens = [...key.matchAll(/`([^`]+)`/gu)].map((match) => match[1])
     if (tokens.length > 0) keys.push(...tokens)
     else keys.push(key)
   }
-  return keys
+  return [...new Set(keys)]
 }
 
 const contents = FILES.map(read)
@@ -51,7 +60,7 @@ if (source === undefined) process.exit(1)
 const expectedSections = sectionCount(source)
 const expectedKeys = configKeysOf(source)
 
-for (let index = 1; index < FILES.length; index++) {
+for (let index = 0; index < FILES.length; index++) {
   const file = FILES[index]
   const text = contents[index]
   if (text === undefined || text === '') continue
