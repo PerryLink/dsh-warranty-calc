@@ -28,17 +28,26 @@ DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Offline lo
 dsh plugin --profile <name> add dsh-warranty-calc
 ```
 
+### Try this first after install
+
+> 用自带样例跑一次这项检查，告诉我发现了几条问题、分别是什么级别。
+
+*(Bundled sample: `samples/quickstart/input/WC-001-unsafe.json`)*
+
+
 2. Run the bundled minimal sample script from the repository root:
 
 ```bash
 node samples/quickstart/run.mjs
 ```
 
-2. Using `samples/quickstart/input/WC-001-unsafe.json`, the expected output is:
+3. Using `samples/quickstart/input/WC-001-unsafe.json`, the expected output is:
 
 ```text
 warranty_calc: 1 issue(s) — error 0, warn 1, info 0 (skipped: 1)
 ```
+
+**First-run chat prompt:** *"Run `warranty_calc` on `samples/quickstart/input/WC-001-unsafe.json` to flag warranty date/mileage violations and parts-amount mismatches."*
 
 ![Quickstart output](docs/assets/quickstart.png)
 
