@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Warranty claim check",
-    "description": "Point out, claim by claim, every arithmetic and period inconsistency in a warranty claim register — which row, which column, what differs."
+    "description": "Point out, claim by claim, every arithmetic and period inconsistency in a warranty claim register — which row, which column, what differs.",
+    "detail": "docs/MARKET-en.md"
   }
 }
